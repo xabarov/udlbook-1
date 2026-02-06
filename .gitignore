@@ -28,3 +28,24 @@ yarn-error.log*
 
 # macOS
 .DS_Store
+
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# GAN / ML: скачанные датасеты и артефакты обучения (только в корне репо)
+/data/
+/results/
+*.pth
+train.log
+training_history.png

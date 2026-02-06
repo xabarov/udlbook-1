@@ -1,0 +1,36 @@
+# Мягкие ограничения для учебного кода GAN (имена G, D, opt_G, opt_D — устоявшиеся)
+[MESSAGES CONTROL]
+disable=
+    invalid-name,
+    too-many-arguments,
+    too-many-positional-arguments,
+    too-many-locals,
+    too-many-statements,
+    too-many-branches,
+    too-few-public-methods,
+    consider-using-from-import,
+    wrong-import-position,
+    import-outside-toplevel,
+    ungrouped-imports,
+    missing-function-docstring,
+    unused-argument,
+    unused-variable,
+    not-callable,
+    R0402,
+    R0913,
+    R0914,
+    R0915,
+    R0917,
+    R0903,
+    R0912,
+    C0103,
+    C0116,
+    C0412,
+    C0413,
+    C0415,
+    E1102,
+    W0612,
+    W0613
+
+[FORMAT]
+max-line-length=100

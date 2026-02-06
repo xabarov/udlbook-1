@@ -1,0 +1,18 @@
+---
+description: Python venv и линтеры для пакета gans (Notebooks/Chap15/gans)
+globs: Notebooks/Chap15/gans/**/*.py
+---
+
+# GANs: venv и линтеры
+
+- **Venv:** для запуска Python-скриптов и команд в этом проекте используй интерпретатор из виртуального окружения в корне репозитория:
+  - `{workspace}/venv/bin/python`
+  - `{workspace}/venv/bin/pip`
+  Путь к workspace: корень репозитория udlbook (где лежат Notebooks, data, src и т.д.). Если папки `venv` нет — создай: `python3 -m venv venv` и установи зависимости из `Notebooks/Chap15/gans/requirements-gan.txt`.
+
+- **Линтеры:** перед коммитом или по запросу для кода в `Notebooks/Chap15/gans` выполняй (из корня репозитория, с активированным venv):
+  1. `isort Notebooks/Chap15/gans`
+  2. `black Notebooks/Chap15/gans`
+  3. `pylint Notebooks/Chap15/gans` (при необходимости используй конфиг с мягкими ограничениями для учебного кода)
+
+- Запуск обучения: из `Notebooks/Chap15` выполнять `python -m gans.train --gan infogan [опции]` или `python infogan.py [опции]`.

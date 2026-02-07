@@ -78,6 +78,10 @@ def run_training(gan_name: str, args: Any, device: torch.device) -> None:
 
     apply_dataset_meta(config)
 
+    # Подпапка по имени GAN, чтобы запуски разных моделей не перетирали друг друга
+    _base_rd = config["results_dir"].rstrip(os.sep)
+    if not _base_rd.endswith(gan_name):
+        config["results_dir"] = os.path.join(config["results_dir"], gan_name)
     results_dir = config["results_dir"]
     os.makedirs(os.path.join(results_dir, "images"), exist_ok=True)
     os.makedirs(os.path.join(results_dir, "models"), exist_ok=True)
@@ -132,6 +136,10 @@ def run_training(gan_name: str, args: Any, device: torch.device) -> None:
             f"{sum(p.numel() for p in D.parameters()):,}",
         )
 
+    # При resume config["results_dir"] мог перезаписаться из args — снова добавить gan_name при необходимости
+    _base_rd = config["results_dir"].rstrip(os.sep)
+    if not _base_rd.endswith(gan_name):
+        config["results_dir"] = os.path.join(config["results_dir"], gan_name)
     results_dir = config["results_dir"]
     scheduler_G = optim.lr_scheduler.ReduceLROnPlateau(
         opt_G,

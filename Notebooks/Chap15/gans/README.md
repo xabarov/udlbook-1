@@ -2,6 +2,8 @@
 
 Пакет с общей инфраструктурой и реализациями GAN для MNIST (и др.).
 
+**Туториал:** [TUTORIAL.md](TUTORIAL.md) — как устроен пакет, с фокусом на нюансы: как работает `common/losses.py` (градиентный штраф WGAN-GP), разница потерь DCGAN vs WGAN, контракт модулей и конфиг.
+
 ## Структура
 
 - **common/** — общий конфиг, данные, логирование, цикл обучения, визуализация, чекпоинты.
@@ -37,8 +39,8 @@
 Из каталога `Notebooks/Chap15` (чтобы пакет `gans` был в пути):
 
 ```bash
-# через общий CLI
-python -m gans.train --gan infogan --epochs 50 --results-dir results/infogan
+# через общий CLI (артефакты по умолчанию в results/<gan_name>/: images/, models/, train.log)
+python -m gans.train --gan infogan --epochs 50
 
 # другой датасет (28x28, 1 канал)
 python -m gans.train --gan dcgan --dataset fashion_mnist --epochs 5

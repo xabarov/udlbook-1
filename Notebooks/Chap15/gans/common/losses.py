@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Union
+from typing import Any
 
 import torch
 import torch.nn as nn
@@ -16,7 +16,12 @@ def gradient_penalty(
 ) -> torch.Tensor:
     """
     Градиентный штраф по интерполированным точкам (WGAN-GP).
-    D(x) может возвращать один тензор или кортеж (берётся первый элемент).
+
+    Ограничивает критика 1-липшицевостью: штраф (||∇_x D(x)|| - 1)² по точкам
+    x = α*real + (1-α)*fake, α ~ U(0,1). Усреднение по батчу.
+
+    D(x) может возвращать один тензор или кортеж (берётся out[0]) — для совместимости
+    с моделями, где D имеет несколько голов (AC-GAN, InfoGAN). Подробнее: gans/TUTORIAL.md.
     """
     batch_size = real_images.size(0)
     alpha = torch.rand(batch_size, 1, 1, 1).to(device)
